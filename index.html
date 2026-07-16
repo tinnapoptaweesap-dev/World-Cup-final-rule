@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กติกาใหม่ 2 นัดสุดท้าย — ทายนาทีประตูรองสุดท้าย</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pitch:#0a6b3f;--pitch-deep:#053a22;
+  --gold:#f2c14e;--gold-deep:#d4a017;--gold-bright:#ffd84d;
+  --ink:#16201a;--dim:#5c6b60;--line:#e2e0d6;--paper:#f7f5ef;--card:#fff;
+  --win:#1d8a4e;--win-bg:#e8f5ed;--lose:#c0392b;--lose-bg:#fbece9;
+  --clock:#1a6fb8;--clock-bg:#e8f1fa;
+}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--paper);color:var(--ink);
+  line-height:1.65;padding-bottom:50px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+.hero{
+  background:linear-gradient(135deg,rgba(5,58,34,.97),rgba(10,107,63,.93)),
+    repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.04) 40px 80px);
+  color:#fff;padding:44px 0 38px;border-bottom:4px solid var(--gold);
+  position:relative;overflow:hidden;text-align:center}
+.hero::after{content:'';position:absolute;left:50%;top:50%;width:150px;height:150px;
+  border:2px solid rgba(255,255,255,.12);border-radius:50%;transform:translate(-50%,-50%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .clock{font-size:44px;display:block;margin-bottom:6px}
+.hero .eyebrow{font-family:'Bebas Neue';letter-spacing:3px;font-size:17px;color:var(--gold-bright);margin-bottom:4px}
+.hero h1{font-size:clamp(24px,5.5vw,36px);font-weight:700;line-height:1.15;margin-bottom:10px}
+.hero p{color:rgba(255,255,255,.86);font-size:15px;max-width:520px;margin:0 auto}
+
+section{margin-top:32px}
+.sec-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.sec-num{font-family:'Bebas Neue';font-size:21px;background:var(--pitch);color:#fff;
+  width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-head h2{font-size:20px;font-weight:700;line-height:1.2}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card.rule{border-left:4px solid var(--gold-deep)}
+.card.warn{background:var(--lose-bg);border:1px solid #f0c5bf;border-left:4px solid var(--lose)}
+.card.info{background:var(--clock-bg);border:1px solid #c5dcf0;border-left:4px solid var(--clock)}
+
+.big-rule{font-size:17px;font-weight:700;color:var(--pitch);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px}
+.rule-list{list-style:none;margin-top:6px}
+.rule-list li{padding:8px 0 8px 24px;border-bottom:1px dashed var(--line);position:relative;font-size:14.5px}
+.rule-list li:last-child{border-bottom:none}
+.rule-list li::before{content:'▸';position:absolute;left:4px;color:var(--gold-deep);font-weight:700}
+.rule-list b{color:var(--pitch)}
+
+.note{background:#fff8e6;border:1px solid #f0e0b0;border-radius:10px;
+  padding:11px 15px;font-size:13.5px;color:#7a5c10;margin:12px 0;line-height:1.55}
+.note b{color:#5c4400}
+
+/* timeline visual */
+.tl-demo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px;margin:14px 0;overflow-x:auto}
+.tl-track{display:flex;align-items:center;gap:0;min-width:min-content;padding:8px 0}
+.tl-cell{min-width:44px;height:38px;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;
+  background:#fafaf7;flex-shrink:0;border-right:none}
+.tl-cell:last-child{border-right:1.5px solid var(--line)}
+.tl-cell.stop{background:#fff6e0;color:#8a6d00;border-color:#e8d9a8}
+.tl-cell.goal{background:var(--win);color:#fff;border-color:var(--win);font-weight:700}
+.tl-cell.et{background:#eef4ff;color:#2c5aa0;border-color:#c8d8f0}
+.tl-label{font-size:11.5px;color:var(--dim);margin-bottom:5px;font-weight:600}
+
+/* example cards */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ex-top{padding:12px 16px;background:#fbfaf6;border-bottom:1px solid var(--line);
+  font-weight:600;font-size:14.5px}
+.ex-body{padding:14px 16px}
+.ctx{font-size:12.5px;color:var(--dim);background:#f6f8f4;border-radius:8px;
+  padding:8px 11px;margin-bottom:11px;line-height:1.5}
+.ctx b{color:var(--ink)}
+.guess-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.guess-row:last-of-type{border-bottom:none}
+.guess-row .who{font-weight:600;min-width:52px}
+.guess-row .val{font-family:'Bebas Neue';font-size:19px;letter-spacing:.5px;
+  background:#f3f3ee;padding:1px 11px;border-radius:6px;min-width:62px;text-align:center}
+.guess-row .gap{font-size:12.5px;color:var(--dim);flex:1;text-align:right}
+.guess-row.winner{background:var(--win-bg);margin:0 -16px;padding:7px 16px;border-radius:0}
+.guess-row.winner .val{background:var(--win);color:#fff}
+.guess-row.winner .gap{color:var(--win);font-weight:700}
+.ex-result{margin-top:11px;padding-top:11px;border-top:2px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ex-result .txt{font-size:13px;color:var(--dim)}
+.ex-result .money{font-family:'Bebas Neue';font-size:24px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#3a2c00;
+  padding:2px 14px;border-radius:9px;white-space:nowrap}
+.ex-result .money.zero{background:var(--lose-bg);color:var(--lose)}
+
+.cat{font-family:'Bebas Neue';letter-spacing:1.5px;font-size:16px;color:var(--pitch);
+  margin:24px 0 11px;border-left:3px solid var(--gold);padding-left:11px}
+
+.diff-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;
+  background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.diff-table th{background:var(--pitch);color:#fff;padding:9px 11px;text-align:left;font-size:13px}
+.diff-table td{padding:8px 11px;border-top:1px solid var(--line)}
+.diff-table tr.hl{background:var(--win-bg)}
+.diff-table tr.hl td{font-weight:700;color:var(--win)}
+
+footer{text-align:center;margin-top:38px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--dim);font-size:12.5px}
+@media print{body{background:#fff}.ex,.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="clock">🕐</span>
+    <div class="eyebrow">FIFA WORLD CUP 2026 · กกจ.4</div>
+    <h1>กติกาใหม่ 2 นัดสุดท้าย<br>ทายนาทีประตูรองสุดท้าย</h1>
+    <p>ชิงอันดับ 3 และ ชิงชนะเลิศ — เปลี่ยนจากทายสกอร์ เป็นทายนาที</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. กติกาหลัก -->
+  <section>
+    <div class="sec-head"><div class="sec-num">1</div><h2>กติกาหลัก — อ่านตรงนี้พอ</h2></div>
+
+    <div class="card rule">
+      <div class="big-rule">🎯 ทายอะไร?</div>
+      <ul class="rule-list">
+        <li>ทาย <b>นาทีที่ยิงประตูรองสุดท้ายของเกม</b> (ประตูลูกที่ 2 นับจากท้าย)</li>
+        <li>ไม่สนว่าทีมไหนยิง — นับ<b>ทุกประตูของทั้งสองทีมรวมกัน</b></li>
+        <li>นับ<b>รวมประตูช่วงต่อเวลาพิเศษ</b>ด้วย</li>
+        <li><b>ไม่นับลูกจุดโทษ</b> (ช่วงดวลจุดโทษหลังเกม)</li>
+        <li>ทายได้ตั้งแต่ <b>นาที 1 ถึง 120</b> และทดเจ็บ (+0 ถึง +15)</li>
+      </ul>
+    </div>
+
+    <div class="card rule">
+      <div class="big-rule">🏆 ใครได้รางวัล?</div>
+      <ul class="rule-list">
+        <li>คนที่ทาย<b>ใกล้เคียงนาทีจริงมากที่สุด</b> ได้รางวัล</li>
+        <li>ถ้าใกล้เท่ากันหลายคน → <b>แบ่งรางวัลเท่าๆ กัน</b></li>
+        <li>ไม่มีคะแนน ไม่มีอันดับ 2/3 — <b>ผู้ชนะเอาไปทั้งหมด</b></li>
+      </ul>
+    </div>
+
+    <div class="card info">
+      <div class="big-rule" style="color:var(--clock)">⚽ กรณีพิเศษ</div>
+      <ul class="rule-list">
+        <li><b>ยิงประตูเดียวทั้งเกม</b> (ไม่มีลูกรองสุดท้าย) → ใช้<b>นาทีของประตูลูกนั้น</b></li>
+        <li><b>เกมจบ 0-0</b> (ไม่มีประตูเลย) → <b>ไม่มีผู้ได้รางวัล</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. ประตูรองสุดท้ายคือลูกไหน -->
+  <section>
+    <div class="sec-head"><div class="sec-num">2</div><h2>"ประตูรองสุดท้าย" คือลูกไหน?</h2></div>
+    <p style="font-size:14.5px;color:var(--dim);margin-bottom:12px">
+      เรียงประตูทั้งหมดตามเวลาที่ยิง แล้วนับถอยหลังจากลูกสุดท้าย 1 ลูก
+    </p>
+
+    <table class="diff-table">
+      <tr><th>สกอร์จบ</th><th>ประตูทั้งหมด</th><th>ลูกที่ต้องทาย</th></tr>
+      <tr><td>3 - 1</td><td>4 ลูก</td><td><b>ลูกที่ 3</b> (รองสุดท้าย)</td></tr>
+      <tr><td>2 - 2</td><td>4 ลูก</td><td><b>ลูกที่ 3</b></td></tr>
+      <tr><td>1 - 1</td><td>2 ลูก</td><td><b>ลูกที่ 1</b></td></tr>
+      <tr><td>2 - 0</td><td>2 ลูก</td><td><b>ลูกที่ 1</b></td></tr>
+      <tr class="hl"><td>1 - 0</td><td>1 ลูก</td><td><b>ลูกเดียวนั้น</b> (กรณีพิเศษ)</td></tr>
+      <tr class="hl"><td>0 - 0</td><td>ไม่มี</td><td><b>ไม่มีผู้ชนะ</b></td></tr>
+    </table>
+
+    <div class="note">
+      💡 <b>ตัวอย่าง:</b> เกมจบ 3-1 ยิงนาที 12', 34', <b style="color:var(--win)">67'</b>, 88'
+      → ประตูรองสุดท้าย = <b>นาที 67</b> (ลูกที่ 3 จาก 4 ลูก)
+    </div>
+  </section>
+
+  <!-- 3. วิธีนับความใกล้เคียง -->
+  <section>
+    <div class="sec-head"><div class="sec-num">3</div><h2>นับความใกล้เคียงยังไง?</h2></div>
+
+    <div class="card">
+      <div class="big-rule">📏 นับเป็น "ขั้น" ตามลำดับเวลาจริง</div>
+      <p style="font-size:14.5px;color:var(--dim);margin-top:6px">
+        หลังจบเกม ระบบจะเรียงนาทีทั้งหมดของเกมนั้น (รวมทดเจ็บที่เกิดขึ้นจริง) เป็นลำดับ
+        แล้วนับว่าคำทายห่างจากนาทีจริง <b style="color:var(--ink)">กี่ขั้น</b>
+      </p>
+    </div>
+
+    <div class="tl-demo">
+      <div class="tl-label">ตัวอย่างลำดับ: ทดเจ็บครึ่งหลัง +5 นาที · ประตูรองสุดท้ายยิงนาที 90+2</div>
+      <div class="tl-track">
+        <div class="tl-cell">89</div>
+        <div class="tl-cell">90</div>
+        <div class="tl-cell stop">90+1</div>
+        <div class="tl-cell goal">90+2</div>
+        <div class="tl-cell stop">90+3</div>
+        <div class="tl-cell stop">90+4</div>
+        <div class="tl-cell stop">90+5</div>
+      </div>
+      <div style="font-size:12.5px;color:var(--dim);margin-top:8px">
+        ทาย <b>90+2</b> = ห่าง 0 ขั้น ✓ &nbsp;·&nbsp; ทาย <b>90+3</b> = ห่าง 1 ขั้น &nbsp;·&nbsp;
+        ทาย <b>90</b> = ห่าง 2 ขั้น &nbsp;·&nbsp; ทาย <b>89</b> = ห่าง 3 ขั้น
+      </div>
+    </div>
+
+    <div class="note">
+      ⚠️ <b>สำคัญ:</b> ทดเจ็บนับเป็นขั้นเหมือนนาทีปกติ — <b>90+1, 90+2, 90+3</b> ห่างกันขั้นละ 1
+      เท่ากับ 88 → 89 → 90 ดังนั้นทายทดเจ็บใกล้ๆ ก็มีโอกาสชนะสูง
+    </div>
+  </section>
+
+  <!-- 4. ตัวอย่างพื้นฐาน -->
+  <section>
+    <div class="sec-head"><div class="sec-num">4</div><h2>ตัวอย่าง — กรณีพื้นฐาน</h2></div>
+
+    <div class="ex">
+      <div class="ex-top">✅ เคส 1: ทายตรงเป๊ะ</div>
+      <div class="ex-body">
+        <div class="ctx">ประตูรองสุดท้ายยิง <b>นาที 67</b> · รางวัล 500 บาท</div>
+        <div class="guess-row winner"><span class="who">ตั้ม</span><span class="val">67</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ติน</span><span class="val">70</span><span class="gap">ห่าง 3 ขั้น</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">60</span><span class="gap">ห่าง 7 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ตั้มทายตรงเป๊ะ ได้รางวัลคนเดียว</span><span class="money">ตั้ม 500</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-top">🤝 เคส 2: เสมอกัน 2 คน → แบ่งรางวัล</div>
+      <div class="ex-body">
+        <div class="ctx">ประตูรองสุดท้ายยิง <b>นาที 70</b> · รางวัล 500 บาท</div>
+        <div class="guess-row winner"><span class="who">ตั้ม</span><span class="val">68</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="guess-row winner"><span class="who">ติน</span><span class="val">72</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">80</span><span class="gap">ห่าง 10 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ห่างเท่ากัน (คนละฝั่ง) แบ่ง 500÷2</span><span class="money">คนละ 250</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-top">👥 เคส 3: เสมอกัน 3 คน (ทายตรงเป๊ะ 2 คน)</div>
+      <div class="ex-body">
+        <div class="ctx">ประตูรองสุดท้ายยิง <b>นาที 70</b> · รางวัล 500 บาท</div>
+        <div class="guess-row winner"><span class="who">อี๊ด</span><span class="val">70</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row winner"><span class="who">ปิ๊ก</span><span class="val">70</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">65</span><span class="gap">ห่าง 5 ขั้น</span></div>
+        <div class="guess-row"><span class="who">ติน</span><span class="val">75</span><span class="gap">ห่าง 5 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">2 คนทายตรงเป๊ะ แบ่งรางวัลกัน (ตั้ม/ติน ไม่ได้)</span><span class="money">คนละ 250</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ตัวอย่างทดเจ็บ -->
+  <section>
+    <div class="sec-head"><div class="sec-num">5</div><h2>ตัวอย่าง — ประตูในช่วงทดเจ็บ</h2></div>
+
+    <div class="ex">
+      <div class="ex-top">⏱️ เคส 4: ประตูในทดเจ็บครึ่งหลัง</div>
+      <div class="ex-body">
+        <div class="ctx">ทดเจ็บครึ่งหลัง <b>+5 นาที</b> · ประตูรองสุดท้ายยิง <b>นาที 90+2</b></div>
+        <div class="guess-row winner"><span class="who">ปิ๊ก</span><span class="val">90+2</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ติน</span><span class="val">90+3</span><span class="gap">ห่าง 1 ขั้น</span></div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">90</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">89</span><span class="gap">ห่าง 3 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ทดเจ็บนับเป็นขั้นเหมือนนาทีปกติ</span><span class="money">ปิ๊ก 500</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-top">⏱️ เคส 5: ประตูในทดเจ็บครึ่งแรก</div>
+      <div class="ex-body">
+        <div class="ctx">ทดเจ็บครึ่งแรก <b>+3 นาที</b> · ประตูรองสุดท้ายยิง <b>นาที 45+2</b></div>
+        <div class="guess-row winner"><span class="who">ติน</span><span class="val">45+2</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">45</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">46</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">45 กับ 46 ห่างเท่ากัน (คนละฝั่งของ 45+2)</span><span class="money">ติน 500</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ตัวอย่างต่อเวลา -->
+  <section>
+    <div class="sec-head"><div class="sec-num">6</div><h2>ตัวอย่าง — เกมมีต่อเวลาพิเศษ</h2></div>
+
+    <div class="ex">
+      <div class="ex-top">⚡ เคส 6: ประตูในช่วงต่อเวลา (นาที 105)</div>
+      <div class="ex-body">
+        <div class="ctx">มีต่อเวลา · ประตูรองสุดท้ายยิง <b>นาที 105</b> (จบครึ่งแรกของต่อเวลา)</div>
+        <div class="guess-row winner"><span class="who">ตั้ม</span><span class="val">105</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ติน</span><span class="val">100</span><span class="gap">ห่าง 5 ขั้น</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">110</span><span class="gap">ห่าง 7 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">อี๊ดห่าง 7 เพราะมีทดเจ็บ 105+1, 105+2 คั่นอยู่</span><span class="money">ตั้ม 500</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-top">⚡ เคส 7: ประตูในทดเจ็บต่อเวลา (120+2)</div>
+      <div class="ex-body">
+        <div class="ctx">มีต่อเวลา · ทดเจ็บต่อเวลาครึ่งหลัง <b>+4</b> · ประตูยิง <b>นาที 120+2</b></div>
+        <div class="guess-row winner"><span class="who">ติน</span><span class="val">120+2</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">120</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">118</span><span class="gap">ห่าง 4 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">นาทีสุดท้ายของเกมก็ทายได้</span><span class="money">ติน 500</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. กรณีพิเศษ ทายเกิน -->
+  <section>
+    <div class="sec-head"><div class="sec-num">7</div><h2>ตัวอย่าง — ทายเกินเวลาจริง (สำคัญ!)</h2></div>
+    <p style="font-size:14px;color:var(--dim);margin-bottom:13px">
+      ตอนทาย เราไม่รู้ว่าจะทดเจ็บกี่นาที หรือจะมีต่อเวลาไหม — ระบบมีวิธีจัดการ 2 แบบ
+    </p>
+
+    <div class="ex">
+      <div class="ex-top">🔄 เคส 8: ทาย 90+8 แต่ทดจริงแค่ +5 — <span style="color:var(--clock)">เกมมีต่อเวลา</span></div>
+      <div class="ex-body">
+        <div class="ctx">
+          ทดเจ็บครึ่งหลังจริง <b>+5</b> · <b>มีต่อเวลา</b> · ประตูรองสุดท้ายยิง <b>นาที 93</b><br>
+          <span style="color:var(--clock)">→ ทาย 90+8 ล้นไป 3 นาที = เลื่อนเข้าช่วงต่อเวลา <b>เสมือนทายนาที 93</b></span>
+        </div>
+        <div class="guess-row winner"><span class="who">ตั้ม</span><span class="val">90+8</span><span class="gap">เสมือน 93 → ห่าง 0 🎯</span></div>
+        <div class="guess-row winner"><span class="who">ติน</span><span class="val">93</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">91</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ตั้มกับตินได้เท่ากัน แบ่งรางวัล</span><span class="money">คนละ 250</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-top">🔄 เคส 9: ทาย 90+8 แต่ทดจริงแค่ +5 — <span style="color:var(--gold-deep)">เกมไม่มีต่อเวลา</span></div>
+      <div class="ex-body">
+        <div class="ctx">
+          ทดเจ็บครึ่งหลังจริง <b>+5</b> · <b>ไม่มีต่อเวลา</b> · ประตูรองสุดท้ายยิง <b>นาที 90+5</b><br>
+          <span style="color:var(--gold-deep)">→ ระบบยืดลำดับต่อถึง 90+8 ให้ (90+6, 90+7, 90+8) แล้วนับขั้นตามปกติ</span>
+        </div>
+        <div class="guess-row winner"><span class="who">ติน</span><span class="val">90+5</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">90+3</span><span class="gap">ห่าง 2 ขั้น</span></div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">90+8</span><span class="gap">ห่าง 3 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ตั้มยังมีสิทธิ์ชิง แค่ห่างกว่า</span><span class="money">ติน 500</span></div>
+      </div>
+    </div>
+
+    <div class="ex">
+      <div class="ex-top">🔄 เคส 10: ทาย 105 แต่เกมจบใน 90 นาที (ไม่มีต่อเวลา)</div>
+      <div class="ex-body">
+        <div class="ctx">
+          <b>ไม่มีต่อเวลา</b> · ประตูรองสุดท้ายยิง <b>นาที 90+2</b><br>
+          <span style="color:var(--gold-deep)">→ ระบบยืดลำดับถึง 105 ให้ (91, 92, ... 105) แล้วนับขั้นตามปกติ</span>
+        </div>
+        <div class="guess-row winner"><span class="who">ติน</span><span class="val">90+2</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">95</span><span class="gap">ห่าง 8 ขั้น</span></div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">105</span><span class="gap">ห่าง 18 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ทายเผื่อต่อเวลาแต่ไม่มี = ห่างมาก แต่ไม่ตัดสิทธิ์</span><span class="money">ติน 500</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      💡 <b>สรุปง่ายๆ:</b> ทายเกินเวลาจริง <b>ไม่ถูกตัดสิทธิ์</b> — ระบบจะจัดที่ให้เสมอ
+      แต่จะห่างจากนาทีจริงมากขึ้น โอกาสชนะน้อยลง
+    </div>
+  </section>
+
+  <!-- 8. กรณีพิเศษ -->
+  <section>
+    <div class="sec-head"><div class="sec-num">8</div><h2>กรณีพิเศษที่ต้องรู้</h2></div>
+
+    <div class="ex">
+      <div class="ex-top">⚽ เคส 11: ยิงประตูเดียวทั้งเกม (จบ 1-0)</div>
+      <div class="ex-body">
+        <div class="ctx">
+          เกมจบ <b>1-0</b> ยิงนาที 55' เท่านั้น · ไม่มี "ประตูรองสุดท้าย"<br>
+          <span style="color:var(--win)">→ ใช้นาทีของประตูลูกเดียวนั้น = <b>นาที 55</b></span>
+        </div>
+        <div class="guess-row winner"><span class="who">ตั้ม</span><span class="val">55</span><span class="gap">ห่าง 0 ขั้น 🎯</span></div>
+        <div class="guess-row"><span class="who">ติน</span><span class="val">60</span><span class="gap">ห่าง 5 ขั้น</span></div>
+        <div class="ex-result"><span class="txt">ยิงลูกเดียว = ทายลูกนั้นเลย</span><span class="money">ตั้ม 500</span></div>
+      </div>
+    </div>
+
+    <div class="ex" style="border:2px solid var(--lose)">
+      <div class="ex-top" style="background:var(--lose-bg);color:var(--lose)">🚫 เคส 12: เกมจบ 0-0 (ไม่มีประตูเลย)</div>
+      <div class="ex-body">
+        <div class="ctx">เกมจบ <b>0-0</b> · ดวลจุดโทษตัดสิน (แต่<b>ไม่นับลูกจุดโทษ</b>)</div>
+        <div class="guess-row"><span class="who">ตั้ม</span><span class="val">67</span><span class="gap">—</span></div>
+        <div class="guess-row"><span class="who">ติน</span><span class="val">88</span><span class="gap">—</span></div>
+        <div class="guess-row"><span class="who">อี๊ด</span><span class="val">120</span><span class="gap">—</span></div>
+        <div class="ex-result"><span class="txt">ไม่มีประตูให้เทียบ → ไม่มีผู้ได้รางวัล</span><span class="money zero">ไม่มีผู้ชนะ</span></div>
+      </div>
+    </div>
+
+    <div class="card warn">
+      <div class="big-rule" style="color:var(--lose)">📌 กรณี 0-0 ต่างกันระหว่าง 2 นัด</div>
+      <ul class="rule-list">
+        <li><b>ชิงอันดับ 3 จบ 0-0</b> → ไม่มีผู้ได้รางวัล · เงินรางวัลถูก<b>ยกไปรวมกับนัดชิงชนะเลิศ</b></li>
+        <li><b>ชิงชนะเลิศ จบ 0-0</b> → ไม่มีผู้ได้รางวัลจากระบบ · <b>แอดมินจะสุ่มผู้ได้รางวัลภายหลัง</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. วิธีทาย -->
+  <section>
+    <div class="sec-head"><div class="sec-num">9</div><h2>วิธีทายในเว็บ</h2></div>
+    <div class="card">
+      <ul class="rule-list">
+        <li>เข้าเว็บ เลื่อนไปที่นัด <b>ชิงอันดับ 3</b> หรือ <b>ชิงชนะเลิศ</b></li>
+        <li>จะเห็น <b>🕐 ทายนาทีประตูรองสุดท้าย</b> พร้อม dropdown เลือกนาที <b>1-120</b></li>
+        <li>ถ้าเลือก <b>45, 90, 105, 120</b> → จะมี dropdown <b>ทดเจ็บ (+0 ถึง +15)</b> โผล่ขึ้นมา</li>
+        <li>ระบบ<b>บันทึกอัตโนมัติ</b> เมื่อเลือกเสร็จ (ขึ้น ✓ บันทึกแล้ว)</li>
+        <li>แก้ได้เรื่อยๆ จนกว่าแอดมินจะล็อกแมตช์ก่อนเกมเริ่ม</li>
+      </ul>
+    </div>
+    <div class="note">
+      🎯 <b>เคล็ดลับ:</b> ช่วงทดเจ็บ (90+1 ถึง 90+5) เป็นช่วงที่มีประตูบ่อย และคนมักไม่ค่อยทาย —
+      ถ้าคิดว่าเกมจะดุเดือดท้ายเกม ลองทายช่วงนี้ดู
+    </div>
+  </section>
+
+  <footer>
+    🏆 ทายผลฟุตบอลโลก 2026 · กกจ.4<br>
+    กติกาใหม่เฉพาะ 2 นัดสุดท้าย · ระบบคำนวณผู้ชนะอัตโนมัติ
+  </footer>
+
+</div>
+</body>
+</html>
